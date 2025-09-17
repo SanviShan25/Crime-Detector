@@ -1,4 +1,4 @@
-import { AlertTriangle, Shield, Clock, MapPin, ArrowRight } from "lucide-react";
+import { AlertTriangle, Shield, Clock, MapPin, ArrowRight, Zap, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -105,25 +105,34 @@ const AlertsPanel = ({ selectedVideo }: AlertsPanelProps) => {
   };
 
   return (
-    <div className="dashboard-card p-6 h-fit">
-      <div className="flex items-center justify-between mb-6">
+    <div className="dashboard-card p-8 h-fit">
+      <div className="flex items-center justify-between mb-8">
         <div>
-          <h2 className="text-xl font-semibold font-heading">Alert Center</h2>
-          <p className="text-sm text-muted-foreground">
-            {selectedVideo ? "Showing alerts for selected camera" : "Recent system alerts"}
+          <h2 className="text-2xl font-bold font-heading text-primary flex items-center gap-3">
+            <Target className="w-6 h-6 text-accent animate-pulse" />
+            Alert Center
+          </h2>
+          <p className="text-muted-foreground mt-1">
+            {selectedVideo ? "Real-time alerts for selected camera" : "System-wide monitoring alerts"}
           </p>
         </div>
-        <Badge variant="secondary" className="text-xs">
-          {filteredAlerts.filter(a => a.status === "new").length} New
-        </Badge>
+        <div className="flex items-center gap-2">
+          <Badge variant="destructive" className="text-xs font-bold px-3 py-1 pulse-glow">
+            {filteredAlerts.filter(a => a.status === "new").length} NEW
+          </Badge>
+          <Zap className="w-4 h-4 text-accent animate-pulse" />
+        </div>
       </div>
 
       <div className="space-y-4">
         {filteredAlerts.length === 0 ? (
-          <div className="text-center py-8 text-muted-foreground">
-            <Shield className="w-12 h-12 mx-auto mb-3 opacity-50" />
-            <p className="text-sm">No alerts for this camera</p>
-            <p className="text-xs">All systems running normally</p>
+          <div className="text-center py-12 text-muted-foreground">
+            <div className="relative">
+              <Shield className="w-16 h-16 mx-auto mb-4 text-success floating" />
+              <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-16 h-16 bg-success/20 rounded-full animate-ping"></div>
+            </div>
+            <p className="text-base font-medium text-success">All Clear</p>
+            <p className="text-sm text-muted-foreground">No alerts for this camera</p>
           </div>
         ) : (
           filteredAlerts.map((alert) => (
@@ -167,10 +176,10 @@ const AlertsPanel = ({ selectedVideo }: AlertsPanelProps) => {
       </div>
 
       {filteredAlerts.length > 0 && (
-        <div className="mt-6 pt-4 border-t border-border">
-          <Button variant="outline" size="sm" className="w-full justify-between">
-            View All Alerts
-            <ArrowRight className="w-4 h-4" />
+        <div className="mt-8 pt-6 border-t border-border/50">
+          <Button variant="outline" size="sm" className="w-full justify-between hover:bg-primary/10 hover:border-primary/50 transition-all duration-300 group">
+            <span className="font-medium">View All Alerts</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
           </Button>
         </div>
       )}

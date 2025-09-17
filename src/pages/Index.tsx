@@ -13,12 +13,19 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background relative overflow-hidden">
+      {/* Animated background */}
+      <div className="fixed inset-0 -z-10">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 gradient-mesh rounded-full opacity-10 blur-3xl animate-rotate"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-accent/20 rounded-full opacity-20 blur-2xl floating"></div>
+        <div className="absolute top-3/4 left-1/2 w-48 h-48 bg-primary/20 rounded-full opacity-15 blur-xl floating" style={{animationDelay: '2s'}}></div>
+      </div>
+      
       <Header />
       
       {/* Main Dashboard */}
-      <main className="container mx-auto px-6 py-8">
-        <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+      <main className="container mx-auto px-6 py-12 relative z-10">
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-10">
           {/* Video Grid - Takes up more space */}
           <div className="xl:col-span-2">
             <VideoGrid 

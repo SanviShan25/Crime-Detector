@@ -3,10 +3,12 @@ import { Button } from "@/components/ui/button";
 
 const Footer = () => {
   const teamMembers = [
-    { name: "Alex Chen", role: "AI/ML Engineer", contact: "alex@safeeye.ai", specialty: "Computer Vision" },
-    { name: "Priya Sharma", role: "Computer Vision Specialist", contact: "priya@safeeye.ai", specialty: "Deep Learning" },
-    { name: "Marcus Johnson", role: "Full Stack Developer", contact: "marcus@safeeye.ai", specialty: "Backend Systems" },
-    { name: "Riya Patel", role: "UI/UX Designer", contact: "riya@safeeye.ai", specialty: "User Experience" }
+    { name: "Ankur Deewan", role: "Backend/ ML Engineer", contact: "ankur@safeeye.ai", specialty: "Machine Learning" },
+    { name: "Sanvi Shan", role: "Frontend Developer", contact: "sanvi@safeeye.ai", specialty: "React & TypeScript" },
+    { name: "Avinandan Gupta", role: "UI/UX Designer", contact: "avinandan@safeeye.ai", specialty: "Desigining" },
+    { name: "Neehit Sharma", role: "UI/UX Designer", contact: "neehit@safeeye.ai", specialty: "User Experience" },
+    { name: "Arya Basak", role: "Researcher", contact: "arya@safeeye.ai", specialty: "Gatekeeper" },
+    { name: "Sambhav Otta", role: "Research and Analytics", contact: "sambhav@safeeye.ai", specialty: "Execution and Implementation" }
   ];
 
   return (
@@ -24,7 +26,7 @@ const Footer = () => {
             <div className="flex items-center justify-center gap-3 mb-6">
               <Star className="w-8 h-8 text-accent animate-pulse" />
               <h2 className="text-4xl font-bold font-heading text-foreground">
-                Meet the <span className="text-primary">SafeEye</span> Team
+                Meet the <span className="text-primary">SafeEye by Team Nexa</span> Team
               </h2>
               <Star className="w-8 h-8 text-primary animate-pulse" />
             </div>
@@ -33,7 +35,7 @@ const Footer = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-8">
             {teamMembers.map((member, index) => (
               <div key={index} className="dashboard-card p-8 text-center group hover:scale-105 transition-all duration-500 floating" style={{animationDelay: `${index * 0.5}s`}}>
                 <div className="relative mb-6">
@@ -97,8 +99,8 @@ const Footer = () => {
 
             {/* Copyright */}
             <div className="text-sm text-muted-foreground text-center md:text-right">
-              <p className="font-medium">© 2024 SafeEye Team</p>
-              <p className="text-xs text-accent">Built for Smart India Hackathon 2024</p>
+              <p className="font-medium">© 2025 SafeEye Team</p>
+              <p className="text-xs text-accent">Built for Smart India Hackathon 2025</p>
             </div>
           </div>
         </div>

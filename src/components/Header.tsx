@@ -24,7 +24,7 @@ const Header = () => {
             </div>
             <div>
               <h1 className="text-3xl font-bold text-white font-heading tracking-tight">
-                Safe<span className="text-accent">Eye</span>
+                Safe Eye<span className="text-accent"> by Team Nexa</span>
               </h1>
               <p className="text-sm text-white/90 font-medium">AI-Powered Compliance Monitor</p>
             </div>
